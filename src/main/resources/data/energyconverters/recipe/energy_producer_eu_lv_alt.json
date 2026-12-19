@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "energyconverters:energy_producer_eu",
+  "ingredients": [
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "energyconverters:energy_consumer_eu",
+      "components": {
+        "minecraft:block_state": {
+          "tier": "lv"
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "energyconverters:energy_producer_eu",
+    "components": {
+      "minecraft:block_state": {
+        "tier": "lv"
+      }
+    }
+  }
+}

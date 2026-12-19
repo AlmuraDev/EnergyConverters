@@ -1,0 +1,18 @@
+{
+  "block.energyconverters.energy_bridge": "能量桥接器",
+  "block.energyconverters.energy_consumer_eu.ev": "超高压输入器",
+  "block.energyconverters.energy_consumer_eu.hv": "高压输入器",
+  "block.energyconverters.energy_consumer_eu.iv": "特高压输入器",
+  "block.energyconverters.energy_consumer_eu.lv": "低压输入器",
+  "block.energyconverters.energy_consumer_eu.mv": "中压输入器",
+  "block.energyconverters.energy_consumer_mj": "MJ 能源输入器",
+  "block.energyconverters.energy_producer_eu.ev": "超高压输出器",
+  "block.energyconverters.energy_producer_eu.hv": "高压输出器",
+  "block.energyconverters.energy_producer_eu.iv": "特高压输出器",
+  "block.energyconverters.energy_producer_eu.lv": "低压输出器",
+  "block.energyconverters.energy_producer_eu.mv": "中压输出器",
+  "block.energyconverters.energy_producer_mj": "MJ 能源输出器",
+  "energyconverters.energybridge.stored": "能源缓冲量: %s",
+  "energyconverters.mj_hint": "用一个木质能量管道从这个方块中提取能量。",
+  "itemGroup.energy_converters": "能源转换"
+}

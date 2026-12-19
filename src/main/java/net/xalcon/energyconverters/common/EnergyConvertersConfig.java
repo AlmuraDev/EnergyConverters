@@ -1,66 +1,73 @@
 package net.xalcon.energyconverters.common;
 
-import net.minecraftforge.common.config.*;
-import net.minecraftforge.fml.client.config.IConfigElement;
-import net.minecraftforge.fml.client.event.ConfigChangedEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.xalcon.energyconverters.EnergyConverters;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
-import java.io.File;
-import java.util.List;
+/**
+ * The mod's settings, in config/energyconverters.toml (read on each side, not synced), with the 1.12 names and defaults where they still
+ * apply. 1.12's EU, RF and Tesla factors are gone: Tech Reborn's EU is NeoForge's energy on 26.3, so the EU converters use
+ * {@link #feConversion()}.
+ */
+public final class EnergyConvertersConfig {
+    public static final ModConfigSpec SPEC;
 
-@Mod.EventBusSubscriber(modid = EnergyConverters.MOD_ID)
-@Config(modid = EnergyConverters.MOD_ID)
-public class EnergyConvertersConfig
-{
-    @Config.Comment("Maximum amount of energy the bridge can buffer. This needs to be >0 otherwise, the bridge is not able to convert energy")
-    @Config.Name("energyBridgeBuffer")
-    @Config.RangeInt(min = 0)
-    public static double bridgeEnergyBuffer = 10000;
+    private static final double DEFAULT_BRIDGE_BUFFER = 10000;
+    private static final double DEFAULT_FE_CONVERSION = 1.0;
+    private static final double DEFAULT_MJ_CONVERSION = 15.0;
+    private static final double DEFAULT_CONVERSION_LOSS = 0;
+    private static final boolean DEFAULT_SHOW_INFO_TOOLTIPS = true;
 
-    @Config.Comment("EU (IndustrialCraft2) to Energy Converters internal energy conversion factor. 1 EU is converted into this amount of Energy Converters Energy")
-    @Config.Name("euConversionFactor")
-    @Config.RangeDouble(min = 0.001)
-    public static double ic2Conversion = 4.0;
+    private static final ModConfigSpec.DoubleValue BRIDGE_ENERGY_BUFFER;
+    private static final ModConfigSpec.DoubleValue FE_CONVERSION;
+    private static final ModConfigSpec.DoubleValue MJ_CONVERSION;
+    private static final ModConfigSpec.DoubleValue CONVERSION_LOSS;
+    private static final ModConfigSpec.BooleanValue SHOW_INFO_TOOLTIPS;
 
-    @Config.Comment("RF (RedstoneFlux) to Energy Converters internal energy conversion factor. 1 RF is converted into this amount of Energy Converters Energy")
-    @Config.Name("rfConversionFactor")
-    @Config.RangeDouble(min = 0.001)
-    public static double rfConversion = 1.0;
+    static {
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        BRIDGE_ENERGY_BUFFER = builder
+            .comment("Maximum amount of energy the bridge can buffer. This needs to be >0 otherwise, the bridge is not able to convert energy")
+            .defineInRange("energyBridgeBuffer", DEFAULT_BRIDGE_BUFFER, 0, Double.MAX_VALUE);
+        FE_CONVERSION = builder
+            .comment("NeoForge energy (FE, Tech Reborn's EU) to Energy Converters internal energy conversion factor. 1 FE is converted into",
+                "this amount of Energy Converters Energy. Used by the EU (tiered) converters.")
+            .defineInRange("feConversionFactor", DEFAULT_FE_CONVERSION, 0.001, Double.MAX_VALUE);
+        MJ_CONVERSION = builder
+            .comment("MJ (BuildCraft) to Energy Converters internal energy conversion factor. 1 MJ is converted into this amount of Energy",
+                "Converters Energy")
+            .defineInRange("mjConversionFactor", DEFAULT_MJ_CONVERSION, 0.001, Double.MAX_VALUE);
+        CONVERSION_LOSS = builder
+            .comment("Percentage of energy lost on conversion.")
+            .defineInRange("conversionLoss", DEFAULT_CONVERSION_LOSS, 0, 100);
+        SHOW_INFO_TOOLTIPS = builder
+            .comment("Controls if hints should be shown in the tooltip for certain converter blocks. To modpack makers: Do not disable this",
+                "without providing alternative hints.")
+            .define("showInfoTooltips", DEFAULT_SHOW_INFO_TOOLTIPS);
+        SPEC = builder.build();
+    }
 
-    @Config.Comment("FE (ForgeEnergy) to Energy Converters internal energy conversion factor. 1 FE is converted into this amount of Energy Converters Energy")
-    @Config.Name("feConversionFactor")
-    @Config.RangeDouble(min = 0.001)
-    public static double feConversion = 1.0;
+    private EnergyConvertersConfig() {
+    }
 
-    @Config.Comment("MJ (Buildcraft) to Energy Converters internal energy conversion factor. 1 MJ is converted into this amount of Energy Converters Energy")
-    @Config.Name("mjConversionFactor")
-    @Config.RangeDouble(min = 0.001)
-    public static double mjConversion = 15.0;
+    public static double bridgeEnergyBuffer() {
+        return SPEC.isLoaded() ? BRIDGE_ENERGY_BUFFER.get() : DEFAULT_BRIDGE_BUFFER;
+    }
 
-    @Config.Comment("Tesla to Energy Converters internal energy conversion factor. 1 Tesla is converted into this amount of Energy Converters Energy")
-    @Config.Name("teslaConversionFactor")
-    @Config.RangeDouble(min = 0.001)
-    public static double teslaConversion = 1.0;
+    public static double feConversion() {
+        return SPEC.isLoaded() ? FE_CONVERSION.get() : DEFAULT_FE_CONVERSION;
+    }
 
-    @Config.Comment("Percentage of energy lost on conversion.")
-    @Config.Name("conversionLoss")
-    @Config.RangeDouble(min = 0, max = 100)
-    public static double conversionLoss = 0;
+    public static double mjConversion() {
+        return SPEC.isLoaded() ? MJ_CONVERSION.get() : DEFAULT_MJ_CONVERSION;
+    }
 
-    @Config.Comment("Controls if hints should be shown in the tooltip for certain problematic converter blocks. To modpack makers: Do not disable this without providing alternative hints.")
-    @Config.Name("showInfoTooltips")
-    public static boolean showInfoTooltips = true;
+    /**
+     * @return the share of energy kept on conversion, 0 to 1
+     */
+    public static double keptOnConversion() {
+        return 1.0 - (SPEC.isLoaded() ? CONVERSION_LOSS.get() : DEFAULT_CONVERSION_LOSS) / 100d;
+    }
 
-    @Mod.EventBusSubscriber
-    private static class EventHandler
-    {
-        @SubscribeEvent
-        public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event)
-        {
-            if(EnergyConverters.MOD_ID.equals(event.getModID()))
-                ConfigManager.sync(EnergyConverters.MOD_ID, Config.Type.INSTANCE);
-        }
+    public static boolean showInfoTooltips() {
+        return SPEC.isLoaded() ? SHOW_INFO_TOOLTIPS.get() : DEFAULT_SHOW_INFO_TOOLTIPS;
     }
 }

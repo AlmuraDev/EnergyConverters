@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "energyconverters:energy_consumer_eu",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "energyconverters:energy_consumer_eu",
+              "properties": [
+                "tier"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "energyconverters:blocks/energy_consumer_eu"
+}

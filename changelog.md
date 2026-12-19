@@ -1,3 +1,10 @@
+### v2.0.0
+ - Ported to Minecraft 26.3 (NeoForge 26.3)
+ - EU converters move NeoForge energy (Tech Reborn's EU) at their tier's rate; the FE, RF and Tesla converters are gone
+ - MJ converters use BuildCraft 26.3's MJ, and only move power while BuildCraft is installed
+ - Right-clicking the energy bridge opens a screen (Strata) showing what it holds, its rates in and out, and what each converter
+   next to it moves, or why it moves nothing
+
 ### v.1.3.7
  - Fix MJ consumer once more (thanks to vladmarica)
 

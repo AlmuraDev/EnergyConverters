@@ -1,88 +1,133 @@
-buildscript {
-    repositories {
-        jcenter()
-        maven { url = "http://files.minecraftforge.net/maven" }
-    }
-    dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
-    }
-}
-apply plugin: 'net.minecraftforge.gradle.forge'
-//Only edit below this line, the above code adds and enables the nessasary things for Forge to be setup.
-
-def mc_version
-if(mc_version_patch > 0)
-    mc_version = "${mc_version_major}.${mc_version_minor}.${mc_version_patch}"
-else
-    mc_version = "${mc_version_major}.${mc_version_minor}"
-
-def mc_version_short = "${mc_version_major}.${mc_version_minor}"
-
-version = version_major + '.' + version_minor + '.' + version_patch + '.' + getBuildNumber()
-group= "net.xalcon.energyconverters" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = "energyconverters_" + mc_version
-
-sourceCompatibility = targetCompatibility = "1.8" // Need this here so eclipse task generates correctly.
-compileJava {
-    sourceCompatibility = targetCompatibility = "1.8"
+plugins {
+    id 'java-library'
+    // see https://projects.neoforged.net/neoforged/moddevgradle
+    id 'net.neoforged.moddev' version '2.0.148'
 }
 
-minecraft {
-    version = mc_version + "-" + forge_version
-    runDir = "run"
-    mappings = mcp_mappings
-    replace '@VERSION@', project.version
-    replace '@BUILD_NUMBER@', getBuildNumber()
+// The 1.12.2 code is kept in legacy/1.12.2 for reference; legacy/ is not part of this build.
+
+version = "${version_major}.${version_minor}.${version_patch}"
+group = mod_group
+
+base {
+    archivesName = "${mod_id}-neoforge-${minecraft_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
 }
 
 repositories {
+    mavenCentral()
+    // Strata's snapshots, until Strata 0.1.0 is released
+    maven {
+        name = 'CentralSnapshots'
+        url = uri('https://central.sonatype.com/repository/maven-snapshots/')
+        mavenContent {
+            snapshotsOnly()
+            includeGroup 'org.inspirenxe'
+        }
+    }
+}
 
-    maven { url = "http://maven.covers1624.net" } // COFH Mods
-    maven { url = "http://maven.ic2.player.to/" }
-    maven { url = "http://chickenbones.net/maven/" }
-    maven { url = 'http://maven.mcmoddev.com' } // Tesla
-	maven { url = "http://dvs1.progwml6.com/files/maven" } // JEI
-    maven { url = "https://minecraft.curseforge.com/api/maven/" }
-    ivy { artifactPattern "http://www.mod-buildcraft.com/releases/BuildCraft/[revision]/[module]-[revision].[ext]" }
+configurations {
+    // Mods the dev runs need but the jar doesn't depend on
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    deobfCompile "net.industrial-craft:industrialcraft-2:${ic2_version}"
-    deobfCompile "net.darkhax.tesla:Tesla-${mc_version_short}:${tesla_version}"
-    deobfCompile "cofh:RedstoneFlux:${mc_version_short}-${redstone_flux_version}:universal"
-    compile name: "buildcraft-all", version: "${buildcraft_version}"
-	
-	runtime "net.industrial-craft:industrialcraft-2:${ic2_version}:universal"
-	runtime "mezz.jei:jei_${mc_version}:${jei_version}"
-    runtime "solar-village:SolarVillage:${mc_version}:${solar_village_version}"
-    runtime "codechicken:CodeChickenLib:${mc_version}-${ccl_version}:universal"
-    runtime "cofh:CoFHCore:${mc_version}-${cofh_core_version}:universal"
-    runtime "cofh:CoFHWorld:${mc_version}-${cofh_world_version}:universal"
-    runtime "cofh:ThermalFoundation:${mc_version}-${thermal_foundation_version}:universal"
-    runtime "cofh:ThermalDynamics:${mc_version}-${thermal_dynamics_version}:universal"
-    runtime "cofh:ThermalExpansion:${mc_version}-${thermal_expansion_version}:universal"
-}
+    // BuildCraft's MJ API (buildcraft.api.mj), taken from BuildCraft's 26.4 jar as it isn't published. MJ support is optional: these
+    // classes are only touched when BuildCraft is installed, and BuildCraft brings them at run time
+    compileOnly(files("libs/buildcraft-mj-api-${buildcraft_version}.jar"))
 
-processResources
-{
-    // this will ensure that this task is redone when the versions change.
-    inputs.property "version", project.version
-    inputs.property "mcversion", project.minecraft.version
+    // Strata (client side) draws the energy bridge's screen: compile against its API and Minecraft adapter, run with its jar
+    compileOnly("org.inspirenxe:strata-api:${strata_version}")
+    // Strata's Minecraft adapter for 26.4 isn't published yet, so it comes from libs/ (built from Strata-Minecraft mc/26.4)
+    compileOnly(files('libs/strata-minecraft-neoforge-26.4.jar'))
+    localRuntime(files('libs/strata-minecraft-neoforge-26.4.jar'))
 
-    // replace stuff in mcmod.info, nothing else
-    from(sourceSets.main.resources.srcDirs) {
-        include 'mcmod.info'
-                
-        // replace version and mcversion
-        expand 'version':project.version, 'mcversion':project.minecraft.version
-    }
-        
-    // copy everything else, thats not the mcmod.info
-    from(sourceSets.main.resources.srcDirs) {
-        exclude 'mcmod.info'
+    // The tests run in the game's mod loading (no window, no server); -PtestMods=<folder> loads the mod jars in it too (Tech Reborn,
+    // BuildCraft), for the MJ tests
+    testImplementation(platform('org.junit:junit-bom:5.11.4'))
+    testImplementation('org.junit.jupiter:junit-jupiter')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+    testCompileOnly(files("libs/buildcraft-mj-api-${buildcraft_version}.jar"))
+    if (project.findProperty('testMods') != null) {
+        testRuntimeOnly(fileTree(dir: project.property('testMods').toString(), include: '*.jar'))
     }
 }
 
-static def getBuildNumber() {
-    return "$System.env.BUILD_NUMBER" != "null" ? "$System.env.BUILD_NUMBER" : "0"
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    // Only the test classes: their helpers may use BuildCraft's classes, which aren't there without -PtestMods
+    include('**/*Test.class')
+    // The resources, read as files by ResourceParseTest
+    systemProperty('energyconverters.resources', project.file('src/main/resources').absolutePath)
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+    }
+}
+
+neoForge {
+    version = neoforge_version
+
+    runs {
+        configureEach {
+            ideName = "EnergyConverters ${it.name.capitalize()}"
+            logLevel = org.slf4j.event.Level.INFO
+        }
+        client {
+            client()
+            gameDirectory = project.file('runs/client')
+        }
+        server {
+            server()
+            programArgument('--nogui')
+            gameDirectory = project.file('runs/server')
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    var expandProps = [
+            'version'                      : version,
+            'mod_id'                       : mod_id,
+            'mod_name'                     : mod_name,
+            'mod_authors'                  : mod_authors,
+            'mod_license'                  : mod_license,
+            'minecraft_version_range'      : minecraft_version_range,
+            'neoforge_version'             : neoforge_version,
+            'neoforge_loader_version_range': neoforge_loader_version_range
+    ]
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand expandProps
+    }
+    inputs.properties(expandProps)
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes([
+                'Implementation-Title'  : mod_name,
+                'Implementation-Version': project.version,
+                'Implementation-Vendor' : mod_authors
+        ])
+    }
 }
