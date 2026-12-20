@@ -1,0 +1,18 @@
+{
+  "block.energyconverters.energy_bridge": "Энергомост",
+  "block.energyconverters.energy_consumer_eu.ev": "Потребитель энергии сверхвысокого напряжения EV",
+  "block.energyconverters.energy_consumer_eu.hv": "Потребитель энергии высокого напряжения",
+  "block.energyconverters.energy_consumer_eu.iv": "Потребитель энергии ультравысокого напряжения IV",
+  "block.energyconverters.energy_consumer_eu.lv": "Потребитель энергии низкого напряжения",
+  "block.energyconverters.energy_consumer_eu.mv": "Потребитель энергии среднего напряжения",
+  "block.energyconverters.energy_consumer_mj": "Потребитель энергии MJ",
+  "block.energyconverters.energy_producer_eu.ev": "Производитель энергии сверхвысокого напряжения",
+  "block.energyconverters.energy_producer_eu.hv": "Производитель энергии высокого напряжения",
+  "block.energyconverters.energy_producer_eu.iv": "Производитель энергии ультравысокого напряжения",
+  "block.energyconverters.energy_producer_eu.lv": "Производитель энергии низкого напряжения",
+  "block.energyconverters.energy_producer_eu.mv": "Производитель энергии среднего напряжения",
+  "block.energyconverters.energy_producer_mj": "Производитель энергии MJ",
+  "energyconverters.energybridge.stored": "Энергия хранится: %s",
+  "energyconverters.mj_hint": "Используйте деревянную кинезис трубу, чтобы извлечь энергию из этого блока.",
+  "itemGroup.energy_converters": "Energy Converters"
+}

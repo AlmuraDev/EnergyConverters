@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "tier",
+    "cases": [
+      {
+        "when": "lv",
+        "model": {
+          "type": "minecraft:model",
+          "model": "energyconverters:block/energy_producer_eu_lv"
+        }
+      },
+      {
+        "when": "mv",
+        "model": {
+          "type": "minecraft:model",
+          "model": "energyconverters:block/energy_producer_eu_mv"
+        }
+      },
+      {
+        "when": "hv",
+        "model": {
+          "type": "minecraft:model",
+          "model": "energyconverters:block/energy_producer_eu_hv"
+        }
+      },
+      {
+        "when": "ev",
+        "model": {
+          "type": "minecraft:model",
+          "model": "energyconverters:block/energy_producer_eu_ev"
+        }
+      },
+      {
+        "when": "iv",
+        "model": {
+          "type": "minecraft:model",
+          "model": "energyconverters:block/energy_producer_eu_iv"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "energyconverters:block/energy_producer_eu_lv"
+    }
+  }
+}

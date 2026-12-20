@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "techreborn"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "FBG",
+    "SbS"
+  ],
+  "key": {
+    "B": "#c:storage_blocks/redstone",
+    "b": "minecraft:iron_bars",
+    "S": "#c:stones",
+    "F": "minecraft:furnace",
+    "G": "#c:ingots/gold",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "energyconverters:energy_producer_eu",
+    "components": {
+      "minecraft:block_state": {
+        "tier": "lv"
+      }
+    }
+  }
+}

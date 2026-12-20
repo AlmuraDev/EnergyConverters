@@ -1,0 +1,9 @@
+{
+  "values": [
+    "energyconverters:energy_bridge",
+    "energyconverters:energy_consumer_eu",
+    "energyconverters:energy_producer_eu",
+    "energyconverters:energy_consumer_mj",
+    "energyconverters:energy_producer_mj"
+  ]
+}

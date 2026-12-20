@@ -1,0 +1,18 @@
+{
+  "block.energyconverters.energy_bridge": "에너지 다리",
+  "block.energyconverters.energy_consumer_eu.ev": "특고압 에너지 수용기",
+  "block.energyconverters.energy_consumer_eu.hv": "고압 에너지 수용기",
+  "block.energyconverters.energy_consumer_eu.iv": "초고압 에너지 수용기",
+  "block.energyconverters.energy_consumer_eu.lv": "저압 에너지 수용기",
+  "block.energyconverters.energy_consumer_eu.mv": "중압 에너지 수용기",
+  "block.energyconverters.energy_consumer_mj": "MJ 에너지 수용기",
+  "block.energyconverters.energy_producer_eu.ev": "특고압 에너지 생산기",
+  "block.energyconverters.energy_producer_eu.hv": "고압 에너지 생산기",
+  "block.energyconverters.energy_producer_eu.iv": "초고압 에너지 생산기",
+  "block.energyconverters.energy_producer_eu.lv": "저압 에너지 생산기",
+  "block.energyconverters.energy_producer_eu.mv": "중압 에너지 생산기",
+  "block.energyconverters.energy_producer_mj": "MJ 에너지 생산기",
+  "energyconverters.energybridge.stored": "저장된 에너지: %s",
+  "energyconverters.mj_hint": "이 블록에서 전력을 추출하려면 나무 전력 파이프를 사용하세요.",
+  "itemGroup.energy_converters": "에너지 변환"
+}

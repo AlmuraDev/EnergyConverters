@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "techreborn"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "TMG",
+    "ScS"
+  ],
+  "key": {
+    "S": "#c:stones",
+    "C": "techreborn:insulated_hv_cable",
+    "c": "techreborn:electronic_circuit",
+    "T": "techreborn:ev_transformer",
+    "M": "techreborn:basic_machine_frame",
+    "G": "#c:ingots/gold"
+  },
+  "result": {
+    "id": "energyconverters:energy_producer_eu",
+    "components": {
+      "minecraft:block_state": {
+        "tier": "ev"
+      }
+    }
+  }
+}

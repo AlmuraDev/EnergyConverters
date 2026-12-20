@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "BEB",
+    "IBI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "B": "minecraft:iron_bars",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "energyconverters:energy_bridge"
+  }
+}

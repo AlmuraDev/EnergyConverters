@@ -1,0 +1,18 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "transform": "forge:default-block",
+    "model": "cube_all",
+    "textures": {
+      "all": "energyconverters:blocks/energy_consumer_eu1",
+      "particle": "#all"
+    }
+  },
+  "variants": {
+    "tier=lv": { "model": "cube_all", "textures": { "all": "energyconverters:blocks/energy_consumer_eu1" } },
+    "tier=mv": { "model": "cube_all", "textures": { "all": "energyconverters:blocks/energy_consumer_eu2" } },
+    "tier=hv": { "model": "cube_all", "textures": { "all": "energyconverters:blocks/energy_consumer_eu3" } },
+    "tier=ev": { "model": "cube_all", "textures": { "all": "energyconverters:blocks/energy_consumer_eu4" } },
+    "tier=iv": { "model": "cube_all", "textures": { "all": "energyconverters:blocks/energy_consumer_eu5" } }
+  }
+}

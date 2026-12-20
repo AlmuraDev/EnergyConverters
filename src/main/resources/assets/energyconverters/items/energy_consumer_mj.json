@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "energyconverters:block/energy_consumer_mj"
+  }
+}
